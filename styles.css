@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+body { background: #f5f7f7; color: #172a30; }
+.wrap { width: min(1180px, 94%); margin-inline: auto; }
+.panel { @apply rounded-xl border border-[#dce3e1] bg-white shadow-xs; }
+button, select { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #08786d; outline-offset: 2px; }
+[role=region]:focus-visible { outline-offset: -3px; }
+.action, select {
+  @apply rounded-lg border border-[#d5dddb] bg-white text-[13px] font-medium shadow-xs hover:border-emerald-700;
+}
+.action { @apply flex items-center gap-2 px-3 py-2 disabled:opacity-50; }
+select { @apply h-9 w-full appearance-none pr-8 pl-3; }
+select.active { @apply border-emerald-600 bg-emerald-50 text-emerald-900; }
+.message { @apply flex min-h-64 flex-col items-center justify-center gap-3 border-t border-slate-200 p-6 text-center; }
+.priority {
+  @apply inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-bold;
+}
+[data-level=P1] { background:#ffeded; color:#b92736; }
+[data-level=P2] { background:#fff1df; color:#a64b08; }
+[data-level=P3] { background:#e9f2ff; color:#215eb3; }
+[data-level=P4] { background:#eef1f5; color:#47566e; }
+thead { @apply bg-[#f7f9f9] text-xs text-slate-600; }
+thead th { @apply font-semibold; }
+tr { border-top: 1px solid #e6ebeb; }
+td, th { padding-inline: 16px; }
+td, thead th { white-space: nowrap; }
+td, tbody th { padding-block: 13px; }
+td { font-size: 13px; }
+tbody tr:hover { background:#f7fbfa; }
+.status { @apply inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600; }
+.status::before { content:''; @apply size-1.5 rounded-full bg-current; }
+[data-status=New] { @apply bg-sky-50 text-sky-800; }
+[data-status=Investigating] { @apply bg-violet-50 text-violet-800; }
+[data-status=Waiting] { @apply bg-amber-50 text-amber-800; }
+@media (max-width: 520px) {
+  .wrap { width: 92%; }
+  section[aria-label^="Queue totals"] button { padding: 10px; }
+  label { min-width: 46%; }
+}
+
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  @apply m-auto max-h-[92dvh] w-[960px] max-w-[96vw] rounded-2xl bg-white text-sm text-inherit shadow-2xl;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop { background: rgb(12 31 37 / 46%); }
+dialog h3 { @apply text-base font-semibold; }
+dialog dt, dialog label { @apply block font-semibold; }
+dialog dt { @apply mb-1 text-xs text-slate-600; }
+dialog small { @apply block text-xs font-normal text-slate-600; }
+dialog label select, dialog label textarea { @apply mt-1.5; }
+dialog textarea { @apply block w-full resize-y rounded-lg border border-slate-300 p-2.5 font-normal; }
+.primary { @apply rounded-lg bg-[#116857] px-4 py-2 font-semibold text-white hover:bg-emerald-900 disabled:opacity-50; }
+[data-status=Resolved] { @apply bg-emerald-50 text-emerald-800; }
+dialog select { appearance: auto; }

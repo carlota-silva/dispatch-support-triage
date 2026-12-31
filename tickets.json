@@ -1,0 +1,197 @@
+[
+  {
+    "id": "T-1042",
+    "customer": "Northline Goods",
+    "severity": "P1",
+    "ageMinutes": 6,
+    "subject": "All label purchases fail at dispatch",
+    "description": "We have 83 parcels ready and every label purchase fails. Our collection is in 40 minutes.",
+    "environment": "Shopify / UPS / US East",
+    "log": "POST /labels 503 carrier_unavailable batch=842"
+  },
+  {
+    "id": "T-1043",
+    "customer": "Olive & Oak",
+    "severity": "P1",
+    "ageMinutes": 24,
+    "subject": "Agent confirms refunds without issuing them",
+    "description": "Three shoppers got refund confirmations. None of the payments show a refund in our store.",
+    "environment": "Shopify / Returns agent / EU",
+    "log": "refund.create 403 missing_scope=write_orders reply=confirmed"
+  },
+  {
+    "id": "T-1044",
+    "customer": "Parcel Loom",
+    "severity": "P2",
+    "ageMinutes": 47,
+    "subject": "Tracking emails sent twice",
+    "description": "Every split shipment sends two identical messages for the first box. Single parcels look fine.",
+    "environment": "WooCommerce / Email / UK",
+    "log": "shipment.updated parcels=2 notifications=2 parcel_id=778"
+  },
+  {
+    "id": "T-1045",
+    "customer": "Field Supply",
+    "severity": "P3",
+    "ageMinutes": 295,
+    "subject": "Pickup hours off by one hour",
+    "description": "Our assistant says pickup closes at five. The Lisbon shop stays open until six.",
+    "environment": "Web chat / Europe/Lisbon",
+    "log": "hours.lookup close=17:00Z display_zone=UTC"
+  },
+  {
+    "id": "T-1046",
+    "customer": "Brass Finch",
+    "severity": "P4",
+    "ageMinutes": 90,
+    "subject": "Add order numbers to packing slips",
+    "description": "Can we print the store order number beside the barcode? Our team matches returns by hand.",
+    "environment": "Shopify / PDF / A6",
+    "log": "slip.render template=compact order_number=false"
+  },
+  {
+    "id": "T-1047",
+    "customer": "River Press",
+    "severity": "P2",
+    "ageMinutes": 84,
+    "subject": "Address edits disappear after sync",
+    "description": "We corrected the postcode before printing. The next store sync put the old one back.",
+    "environment": "WooCommerce / Sync v3",
+    "log": "address.merge source=store local_revision=9 remote_revision=7",
+    "queue": "Integrations",
+    "status": "Investigating",
+    "reply": "I reproduced the postcode change. Please pause address edits while I check the sync history."
+  },
+  {
+    "id": "T-1048",
+    "customer": "Northline Goods",
+    "severity": "P3",
+    "ageMinutes": 125,
+    "subject": "Agent links to archived size chart",
+    "description": "Customers asking about the rain jacket get the old winter chart. We replaced it yesterday.",
+    "environment": "Help centre / English",
+    "log": "retrieval.hit doc=fit-2024 archived=true"
+  },
+  {
+    "id": "T-1049",
+    "customer": "Sunroom Tea",
+    "severity": "P1",
+    "ageMinutes": 38,
+    "subject": "Checkout shows no delivery options",
+    "description": "Nobody in Ireland can check out. There are no rates, even with our usual test address.",
+    "environment": "Shopify / An Post / IE",
+    "log": "rates.lookup 504 country=IE elapsed_ms=5000",
+    "queue": "Shipping",
+    "status": "Investigating",
+    "reply": "I confirmed the missing Irish rates. I’ll share another update in fifteen minutes."
+  },
+  {
+    "id": "T-1050",
+    "customer": "Fjord Home",
+    "severity": "P2",
+    "ageMinutes": 12,
+    "subject": "Customs forms missing item value",
+    "description": "International labels print, but all customs values are blank for bundles. We held the export bags.",
+    "environment": "DHL / CN23 / NO",
+    "log": "customs.map sku=SET-4 value=null type=bundle"
+  },
+  {
+    "id": "T-1051",
+    "customer": "Olive & Oak",
+    "severity": "P4",
+    "ageMinutes": 1510,
+    "subject": "Change the greeting in French",
+    "description": "Where can I edit the welcome message for our French shop without changing English?",
+    "environment": "Web chat / fr-FR",
+    "log": "greeting.load locale=fr-FR fallback=en"
+  },
+  {
+    "id": "T-1052",
+    "customer": "Moss Studio",
+    "severity": "P3",
+    "ageMinutes": 65,
+    "subject": "CSV export splits names with commas",
+    "description": "Our warehouse imports a new column after a business name containing a comma.",
+    "environment": "Orders / CSV / UTF-8",
+    "log": "export.row expected_columns=12 actual=13"
+  },
+  {
+    "id": "T-1053",
+    "customer": "Parcel Loom",
+    "severity": "P2",
+    "ageMinutes": 185,
+    "subject": "Returns portal rejects gift orders",
+    "description": "The recipient has the order number and postcode but the form asks for the buyer’s email.",
+    "environment": "Returns portal / Guest",
+    "log": "return.verify gift=true required=email",
+    "queue": "Agent",
+    "status": "Waiting",
+    "reply": "Could you send the gift order number so I can check the return settings? Please leave out the buyer’s details."
+  },
+  {
+    "id": "T-1054",
+    "customer": "Brass Finch",
+    "severity": "P3",
+    "ageMinutes": 410,
+    "subject": "Delivered parcels still show in transit",
+    "description": "The carrier marked twelve packages delivered yesterday. The chat assistant still says they are on the way.",
+    "environment": "FedEx / Tracking / US",
+    "log": "tracking.ingest 429 retry_after=120",
+    "queue": "Integrations",
+    "status": "Investigating",
+    "reply": "I found a delay in tracking updates. Your parcels are marked delivered on the carrier’s site."
+  },
+  {
+    "id": "T-1055",
+    "customer": "Sunroom Tea",
+    "severity": "P4",
+    "ageMinutes": 305,
+    "subject": "Include brewing guide in order replies",
+    "description": "Can the assistant include the brewing guide only when someone buys loose leaf tea?",
+    "environment": "Email agent / Shopify",
+    "log": "rule.match tag=loose-leaf matches=0"
+  },
+  {
+    "id": "T-1056",
+    "customer": "Field Supply",
+    "severity": "P2",
+    "ageMinutes": 31,
+    "subject": "Order imports stop after first page",
+    "description": "The first 50 orders arrived but the remaining 26 are missing from the packing queue.",
+    "environment": "WooCommerce / REST v3",
+    "log": "orders.fetch count=50 total=76 next_cursor=null"
+  },
+  {
+    "id": "T-1057",
+    "customer": "Moss Studio",
+    "severity": "P3",
+    "ageMinutes": 195,
+    "subject": "Agent quotes full price for sale items",
+    "description": "Our linen tote is on sale. The assistant shows the original price even after refreshing the catalogue.",
+    "environment": "Catalogue / EUR / EU",
+    "log": "price.select base=42 sale=32 selected=42"
+  },
+  {
+    "id": "T-1058",
+    "customer": "River Press",
+    "severity": "P4",
+    "ageMinutes": 720,
+    "subject": "Hide discontinued paper samples",
+    "description": "How can we stop the assistant recommending samples that will never come back in stock?",
+    "environment": "Search / Product feed",
+    "log": "search.hit sku=P-19 availability=discontinued"
+  },
+  {
+    "id": "T-1059",
+    "customer": "Fjord Home",
+    "severity": "P2",
+    "ageMinutes": 102,
+    "subject": "Label PDF clipped on thermal printers",
+    "description": "The last line of the barcode is cut off on every four by six label. A4 prints correctly.",
+    "environment": "Zebra ZD421 / PDF",
+    "log": "label.render media=4x6 content_height_mm=159",
+    "queue": "Shipping",
+    "status": "Waiting",
+    "reply": "Could you confirm the paper size in your printer settings? Please keep using A4 for now."
+  }
+]
